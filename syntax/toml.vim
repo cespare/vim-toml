@@ -41,10 +41,10 @@ syn match tomlDate /\d\{4\}-\d\{2\}-\d\{2\}/ display
 syn match tomlDate /\d\{2\}:\d\{2\}\%(:\d\{2\}\%(\.\d\+\)\?\)\?/ display
 syn match tomlDate /\d\{4\}-\d\{2\}-\d\{2\}[Tt ]\d\{2\}:\d\{2\}\%(:\d\{2\}\%(\.\d\+\)\?\)\?\%([Zz]\|[+-]\d\{2\}:\d\{2\}\)\?/ display
 
-syn match tomlDotInKey /\v[^.]+\zs\./ contained display
-syn match tomlKey /\v(^|[{,])\s*\zs[[:alnum:]._-]+\ze\s*\=/ contains=tomlDotInKey display
-syn region tomlKeyDq oneline start=/\v(^|[{,])\s*\zs"/ end=/"\ze\s*=/ contains=tomlEscape
-syn region tomlKeySq oneline start=/\v(^|[{,])\s*\zs'/ end=/'\ze\s*=/
+syn match tomlDotInKey /\./ contained display
+syn region tomlKeyDq oneline start=/"/ skip=/\\\\\|\\"/ end=/"/ contained contains=tomlEscape
+syn region tomlKeySq oneline start=/'/ end=/'/ contained
+syn match tomlKey /\v(^|[{,])\s*\zs%([[:alnum:]_-]+|"%([^"\\]|\\.)*"|'[^']*')%(\s*\.\s*%([[:alnum:]_-]+|"%([^"\\]|\\.)*"|'[^']*'))*\ze\s*\=/ contains=tomlDotInKey,tomlKeyDq,tomlKeySq display
 
 syn region tomlTable oneline start=/^\s*\[[^\[]/ end=/\]/ contains=tomlKey,tomlKeyDq,tomlKeySq,tomlDotInKey
 
